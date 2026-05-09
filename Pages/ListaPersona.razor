@@ -1,0 +1,83 @@
+@page "/lista-personas"
+@using TP2_BlazorWASM.Models
+
+<PageTitle>Lista de Personas</PageTitle>
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="mb-4">
+        <h3 class="page-title">Lista de Personas</h3>
+        <p class="text-muted mb-0">Listado de personas registradas en el sistema.</p>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Foto</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Domicilio</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Edad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var persona in listaPersonas)
+                    {
+                        <tr>
+                            <td class="text-muted">@persona.Id</td>
+                            <td>
+                                <img src="@persona.RutaImagen"
+                                     alt="Foto"
+                                     class="foto-persona" />
+                            </td>
+                            <td class="fw-semibold">@persona.NombreCompleto</td>
+                            <td class="text-muted">@persona.Email</td>
+                            <td>@persona.Domicilio</td>
+                            <td>@persona.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <span class="badge-edad">@CalcularEdad(persona.FechaNacimiento) años</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer text-muted">
+            Total: <strong>@listaPersonas.Count</strong> registros
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private List<Persona> listaPersonas = new();
+
+    protected override void OnInitialized()
+    {
+        listaPersonas = new List<Persona>
+        {
+            new Persona { Id = 1,  NombreCompleto = "Lucía Fernández",     Email = "lucia.fernandez@email.com",   Domicilio = "Av. San Martín 123, Santa Rosa",    FechaNacimiento = new DateTime(1995, 3, 14),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 2,  NombreCompleto = "Martín González",     Email = "martin.gonzalez@email.com",   Domicilio = "Calle Rivadavia 456, General Pico", FechaNacimiento = new DateTime(1988, 7, 22),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 3,  NombreCompleto = "Valentina Rodríguez", Email = "vale.rodriguez@email.com",    Domicilio = "Belgrano 789, Santa Rosa",          FechaNacimiento = new DateTime(2000, 11, 5),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 4,  NombreCompleto = "Federico López",      Email = "fede.lopez@email.com",        Domicilio = "Mitre 321, Toay",                   FechaNacimiento = new DateTime(1992, 6, 18),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 5,  NombreCompleto = "Carolina Martínez",   Email = "caro.martinez@email.com",     Domicilio = "Pellegrini 654, Santa Rosa",         FechaNacimiento = new DateTime(1998, 9, 30),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 6,  NombreCompleto = "Santiago Pérez",      Email = "santi.perez@email.com",       Domicilio = "Urquiza 987, Realicó",              FechaNacimiento = new DateTime(1990, 2, 8),   RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 7,  NombreCompleto = "Agustina Torres",     Email = "agus.torres@email.com",       Domicilio = "9 de Julio 147, Santa Rosa",        FechaNacimiento = new DateTime(2002, 4, 25),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 8,  NombreCompleto = "Joaquín Díaz",        Email = "joaco.diaz@email.com",        Domicilio = "Avellaneda 258, General Pico",       FechaNacimiento = new DateTime(1985, 12, 3),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 9,  NombreCompleto = "Florencia Ruiz",      Email = "flor.ruiz@email.com",         Domicilio = "Olascoaga 369, Santa Rosa",          FechaNacimiento = new DateTime(1997, 8, 16),  RutaImagen = "images/persona-generica.svg" },
+            new Persona { Id = 10, NombreCompleto = "Nicolás Acosta",      Email = "nico.acosta@email.com",       Domicilio = "Luro 753, Victorica",               FechaNacimiento = new DateTime(1993, 1, 20),  RutaImagen = "images/persona-generica.svg" }
+        };
+    }
+
+    private int CalcularEdad(DateTime fechaNacimiento)
+    {
+        var hoy = DateTime.Today;
+        var edad = hoy.Year - fechaNacimiento.Year;
+        if (fechaNacimiento.Date > hoy.AddYears(-edad)) edad--;
+        return edad;
+    }
+}

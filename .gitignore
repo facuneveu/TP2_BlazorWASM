@@ -1,0 +1,90 @@
+## .gitignore para proyecto .NET / Blazor WebAssembly
+## TP N°2 — Programación III
+
+# -------------------------------------------------------
+# Directorios de build y compilación (NO subir al repo)
+# -------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+
+# -------------------------------------------------------
+# Visual Studio / Rider
+# -------------------------------------------------------
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# -------------------------------------------------------
+# Archivos compilados y librerías (DLLs, EXEs, PDBs)
+# -------------------------------------------------------
+*.dll
+*.exe
+*.pdb
+*.lib
+*.exp
+*.ilk
+
+# -------------------------------------------------------
+# NuGet
+# -------------------------------------------------------
+*.nupkg
+*.snupkg
+**/[Pp]ackages/
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+.nuget/
+
+# -------------------------------------------------------
+# Archivos de publicación / deploy
+# -------------------------------------------------------
+**/publish/
+**/PublishProfiles/
+*.pubxml
+*.pubxml.user
+
+# -------------------------------------------------------
+# Archivos de log y temporales
+# -------------------------------------------------------
+*.log
+*.tmp
+*.temp
+[Ll]og/
+[Ll]ogs/
+
+# -------------------------------------------------------
+# Sistema Operativo
+# -------------------------------------------------------
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+
+# -------------------------------------------------------
+# Blazor WASM específico
+# -------------------------------------------------------
+**/wwwroot/_framework/
+
+# -------------------------------------------------------
+# Variables de entorno y configuración sensible
+# -------------------------------------------------------
+.env
+.env.*
+appsettings.Development.json
+appsettings.Local.json
+secrets.json

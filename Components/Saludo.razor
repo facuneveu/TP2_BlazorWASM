@@ -1,0 +1,10 @@
+@namespace TP2_BlazorWASM.Components
+
+<div class="saludo-item">
+    Bienvenido al sistema, <strong>@Nombre</strong>
+</div>
+
+@code {
+    [Parameter]
+    public string Nombre { get; set; } = "Usuario";
+}

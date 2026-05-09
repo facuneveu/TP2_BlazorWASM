@@ -1,0 +1,357 @@
+/* =============================================
+   TP N°2 — Blazor WASM — app.css
+   ============================================= */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    background-color: #f4f5f7;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Layout ---- */
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+article.content {
+    padding: 0;
+    flex: 1;
+}
+
+.top-row {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 1.5rem;
+}
+
+    .top-row a {
+        font-size: 0.8rem;
+        color: #6c757d;
+        text-decoration: none;
+    }
+
+        .top-row a:hover {
+            color: #0d6efd;
+        }
+
+/* ---- Sidebar ---- */
+.sidebar {
+    background-color: #1e3a5f;
+    min-height: 100vh;
+}
+
+.top-row.navbar-dark {
+    background-color: rgba(0,0,0,0.2) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar-brand {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    letter-spacing: 0.02em;
+}
+
+.nav-item {
+    padding-bottom: 2px;
+}
+
+    .nav-item:first-of-type {
+        padding-top: 0.75rem;
+    }
+
+    .nav-item .nav-link {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        display: block;
+        text-decoration: none;
+        transition: background 0.15s, color 0.15s;
+    }
+
+        .nav-item .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+            color: #ffffff;
+        }
+
+        .nav-item .nav-link.active {
+            background-color: rgba(255,255,255,0.18);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+/* ---- Tipografía de página ---- */
+.page-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1e3a5f;
+    margin-bottom: 0.25rem;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+/* ---- Tabla ---- */
+.card {
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.card-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    border-radius: 0 0 8px 8px;
+}
+
+.table thead tr {
+    background-color: #f1f3f5;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+}
+
+.table tbody td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f1f3f5;
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.foto-persona {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+    object-fit: cover;
+}
+
+.badge-edad {
+    background-color: #e9ecef;
+    color: #495057;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* ---- Login ---- */
+.login-wrapper {
+    min-height: calc(100vh - 3rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-color: #f4f5f7;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.login-header {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    text-align: center;
+    padding: 2rem 1.5rem 1.5rem;
+}
+
+    .login-header h4 {
+        margin: 0 0 0.25rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .login-header span {
+        font-size: 0.8rem;
+        opacity: 0.75;
+    }
+
+.login-body {
+    padding: 1.75rem;
+}
+
+    .login-body .form-label {
+        font-weight: 500;
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+        color: #495057;
+    }
+
+    .login-body .form-control {
+        font-size: 0.9rem;
+        border-color: #ced4da;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+    }
+
+        .login-body .form-control:focus {
+            border-color: #1e3a5f;
+            box-shadow: 0 0 0 0.2rem rgba(30,58,95,0.15);
+        }
+
+    .login-body .btn-primary {
+        background-color: #1e3a5f;
+        border-color: #1e3a5f;
+        padding: 0.6rem;
+        font-size: 0.9rem;
+        border-radius: 6px;
+    }
+
+        .login-body .btn-primary:hover {
+            background-color: #163050;
+            border-color: #163050;
+        }
+
+.login-footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    text-align: center;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+    color: #adb5bd;
+}
+
+/* ---- Saludo ---- */
+.saludos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.saludo-item {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-left: 3px solid #1e3a5f;
+    border-radius: 6px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+    color: #495057;
+}
+
+/* ---- Cards de acceso rápido ---- */
+.acceso-card {
+    background-color: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1.25rem;
+    height: 100%;
+}
+
+.acceso-card-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1e3a5f;
+    margin-bottom: 0.5rem;
+}
+
+/* ---- Error UI ---- */
+#blazor-error-ui {
+    background: #fff3cd;
+    border-top: 1px solid #ffc107;
+    bottom: 0;
+    display: none;
+    left: 0;
+    padding: 0.5rem 1rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    font-size: 0.85rem;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 1rem;
+        top: 0.5rem;
+    }
+
+/* ---- Responsive ---- */
+@media (min-width: 641px) {
+    .page {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 230px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        overflow-y: auto;
+    }
+
+    main {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 640.98px) {
+    .top-row:not(.navbar-dark) {
+        display: none;
+    }
+
+    .top-row.navbar-dark {
+        display: flex !important;
+    }
+
+    .sidebar .collapse {
+        display: none;
+    }
+
+    .sidebar .nav-scrollable {
+        display: none;
+    }
+
+        .sidebar .nav-scrollable.show,
+        .sidebar .collapse.show {
+            display: block;
+            min-height: calc(100vh - 3rem);
+        }
+}

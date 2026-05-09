@@ -1,0 +1,40 @@
+@page "/"
+@using TP2_BlazorWASM.Components
+
+<PageTitle>Inicio</PageTitle>
+
+<div class="container-fluid px-4 mt-4">
+
+    <div class="mb-4">
+        <h3 class="page-title">Sistema de Gestión de Personas</h3>
+        <p class="text-muted">TP N°2 — Programación III / Aplicación Móvil — Blazor WebAssembly</p>
+    </div>
+
+    <div class="mb-4">
+        <h6 class="section-label">Usuarios conectados</h6>
+        <div class="saludos-list">
+            <Saludo Nombre="Lucía Fernández" />
+            <Saludo Nombre="Martín González" />
+            <Saludo Nombre="Valentina Rodríguez" />
+            <Saludo Nombre="Federico López" />
+        </div>
+    </div>
+
+    <div class="row g-3 mt-2">
+        <div class="col-md-6">
+            <div class="acceso-card">
+                <div class="acceso-card-title">Lista de Personas</div>
+                <p class="text-muted mb-3">Ver el listado completo de personas registradas en el sistema.</p>
+                <a href="/lista-personas" class="btn btn-primary btn-sm">Ver lista</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="acceso-card">
+                <div class="acceso-card-title">Iniciar Sesión</div>
+                <p class="text-muted mb-3">Acceder al sistema mediante usuario y contraseña.</p>
+                <a href="/login" class="btn btn-outline-primary btn-sm">Ir al login</a>
+            </div>
+        </div>
+    </div>
+
+</div>
